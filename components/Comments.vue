@@ -5,6 +5,22 @@
     >
         <div class="col-sm-12">
             <h2>{{ id ? $t('COMMENT.COMMENTS') : $t('COMMENT.COMMENTS') }}</h2>
+            <div class="mb-3">
+                <comment-form
+                    v-if="$auth.loggedIn && id"
+                    :id="id"
+                    :type="type"
+                    @update="getComments"
+                />
+                <div
+                    v-if="!$auth.loggedIn"
+                    class="text-center"
+                >
+                    {{ $t('COMMENT.TO_WRITE') }} - <nuxt-link to="/login">
+                        {{ $t('UI.LOG_IN') }}
+                    </nuxt-link>
+                </div>
+            </div>
             <template v-if="!loading">
                 <div
                     v-if="filteredComments.length"
@@ -46,21 +62,6 @@
                 class="text-center"
             >
                 <b-spinner />
-            </div>
-
-            <comment-form
-                v-if="$auth.loggedIn && id"
-                :id="id"
-                :type="type"
-                @update="getComments"
-            />
-            <div
-                v-if="!$auth.loggedIn"
-                class="text-center"
-            >
-                {{ $t('COMMENT.TO_WRITE') }} - <nuxt-link to="/login">
-                    {{ $t('UI.LOG_IN') }}
-                </nuxt-link>
             </div>
         </div>
     </div>

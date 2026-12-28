@@ -66,6 +66,7 @@ export default {
         TEXT: 'Текст комментария',
         EMPTY_COMMENTS: 'Пока нет ни одного комментария',
         TO_WRITE: 'Чтобы написать комментарий',
+        AUTHOR: 'автор',
     },
     TWO_PANELS: {
         SELECT_REGION: 'Выберите регион',

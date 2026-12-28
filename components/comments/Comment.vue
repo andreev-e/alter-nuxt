@@ -35,6 +35,12 @@
                     <span v-else>{{ comment.name }}
                     </span>
                 </b>
+                <b-badge
+                    v-if="comment.is_author"
+                    variant="primary"
+                >
+                    {{ $t('COMMENT.AUTHOR') }}
+                </b-badge>
                 <i>{{ $formatDate(comment.created_at, 'dateTime') }}</i>
                 <template v-if="linkObjects">
                     {{ $t('COMMENT.ABOUT') }}

@@ -173,10 +173,10 @@
                                 </div>
                             </div>
                         </b-tab>
-                        <b-tab :title="`${$t('UI.VISITED')} (${poi.checkins ? poi.checkins.length: 0})`">
+                        <b-tab :title="`${$t('UI.VISITED')} (${checkinsCount})`">
                             <checkins
                                 :poi="poi"
-                                @change="get"
+                                @loaded="checkinsCount = $event"
                             />
                         </b-tab>
                     </b-tabs>
@@ -235,6 +235,11 @@
             Comments,
         },
         mixins: [fav],
+        data() {
+            return {
+                checkinsCount: 0,
+            };
+        },
         async fetch() {
             try {
                 await this.setId(this.$route.params.id);

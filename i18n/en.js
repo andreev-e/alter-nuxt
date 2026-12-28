@@ -66,6 +66,7 @@ export default {
         TEXT: 'Comment text',
         EMPTY_COMMENTS: 'No comments yet',
         TO_WRITE: 'To add comment',
+        AUTHOR: 'author',
     },
     TWO_PANELS: {
         SELECT_REGION: 'Select region',

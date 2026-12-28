@@ -6,13 +6,13 @@
         />
         <div class="row">
             <div
-                v-if="user.thumb"
+                v-if="user.images && user.images.length"
                 class="col-4 col-sm-2"
             >
                 <img
                     class="img-fluid"
                     data-fallback="/avatar-placeholder.svg"
-                    :src="user.thumb"
+                    :src="user.images[0].original"
                     :alt="user.username"
                 >
             </div>

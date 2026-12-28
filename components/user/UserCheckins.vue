@@ -1,13 +1,16 @@
 <template>
     <div
-        v-if="user.checkins && user.checkins.length"
+        v-show="count"
         class="row"
     >
         <div class="col-12">
             <h2>{{ $t('CHEKINS.VISITED') }}</h2>
         </div>
         <div class="col-12">
-            <checkins :user="user" />
+            <checkins
+                :user="user"
+                @loaded="count = $event"
+            />
         </div>
     </div>
 </template>
@@ -23,6 +26,11 @@
                 type: Object,
                 required: true,
             },
+        },
+        data() {
+            return {
+                count: 0,
+            };
         },
     };
 </script>
