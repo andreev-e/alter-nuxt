@@ -42,7 +42,6 @@
                 v-model="mapPois"
                 :user="$route.params.id"
                 :zoom="4"
-                fit-content
             />
         </client-only>
         <user-checkins :user="user" />

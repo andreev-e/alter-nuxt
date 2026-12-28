@@ -244,7 +244,7 @@
             // eslint-disable-next-line no-unused-vars
             fetchPois(reason = null) {
                 // console.log('fetchPois', reason);
-                if (!this.thisIsPoi && !this.route && !this.user) {
+                if (!this.thisIsPoi && !this.route) {
                     let params = {
                         tag: this.tag,
                         location: this.location,
