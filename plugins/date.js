@@ -11,7 +11,10 @@ const FORMATS = {
 function parse(value) {
     // «2016-03-11 10:53:39» без часового пояса Safari не разбирает,
     // а с «T» это локальное время во всех браузерах
-    return new Date(typeof value === 'string' ? value.replace(' ', 'T') : value);
+    // Пояс из двух цифр («+04», так отдаёт PostgreSQL) браузер не разбирает, дописываем минуты
+    return new Date(typeof value === 'string'
+        ? value.replace(' ', 'T').replace(/(T[\d:.]+[+-]\d{2})$/, '$1:00')
+        : value);
 }
 
 export default ({ app }, inject) => {

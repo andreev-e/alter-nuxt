@@ -142,6 +142,7 @@ export default {
         DESCRIPTION: 'Members of the alternative guide: authors of points of interest and routes.',
         USER_TITLE: '{username} — author of the alternative guide',
         USER_DESCRIPTION: 'Points of interest and routes published and visited by {username}.',
+        PUBLICATIONS: 'Publications',
         WITH_US_FROM: 'With us from',
         PARTICIPANT: 'Participant',
     },

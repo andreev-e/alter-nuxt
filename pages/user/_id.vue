@@ -26,7 +26,7 @@
                     {{ $t('UI.PUBLISHED') + ' ' + user.publications }}
                 </badge>
                 <badge class="bg-warning">
-                    {{ $t('AUTHORS.WITH_US_FROM') + ' ' + user.regdate }}
+                    {{ $t('AUTHORS.WITH_US_FROM') + ' ' + $formatDate(user.regdate) }}
                 </badge>
                 <p
                     v-if="user.about && $i18n.locale === 'ru'"
@@ -45,6 +45,7 @@
             />
         </client-only>
         <user-checkins :user="user" />
+        <user-publications :username="$route.params.id" />
         <Footer />
     </div>
 </template>
@@ -56,10 +57,12 @@
     import UniversalMap from '../../components/map/UniversalMap.vue';
     import Badge from '../../components/ui/Badge.vue';
     import UserCheckins from '../../components/user/UserCheckins.vue';
+    import UserPublications from '../../components/user/UserPublications.vue';
 
     export default {
         components: {
             UserCheckins,
+            UserPublications,
             Badge,
             UniversalMap,
             Breadcrumbs,

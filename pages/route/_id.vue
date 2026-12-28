@@ -48,7 +48,7 @@
                     </badge>
                 </client-only>
                 <badge class="bg-warning">
-                    {{ $t('UI.PUBLISHED') }} - {{ route.date }}
+                    {{ $t('UI.PUBLISHED') }} - {{ $formatDate(route.date) }}
                 </badge>
                 <views-badge :views="route.views" />
             </div>

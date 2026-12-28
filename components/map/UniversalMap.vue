@@ -244,6 +244,7 @@
             // eslint-disable-next-line no-unused-vars
             fetchPois(reason = null) {
                 // console.log('fetchPois', reason);
+                clearTimeout(this.boundsTimer);
                 if (!this.thisIsPoi && !this.route) {
                     let params = {
                         tag: this.tag,
@@ -263,7 +264,7 @@
                         this.setParams(params);
                         this.getPoi();
                     } else {
-                        setTimeout(() => {
+                        this.boundsTimer = setTimeout(() => {
                             this.fetchPois('await bounds');
                         }, 1000);
                     }
@@ -293,6 +294,8 @@
                 // Не в data, чтобы Vue не делал реактивным объект карты
                 this.mapObject = mapObject;
                 this.fitToContent();
+                // не ждём секундного повтора из fetchPois: карта готова, можно грузить точки
+                this.fetchPois('ready');
             },
             fitToContent() {
                 const { mapObject } = this;
