@@ -35,12 +35,12 @@
                     <span v-else>{{ comment.name }}
                     </span>
                 </b>
-                <b-badge
+                <badge
                     v-if="comment.is_author"
-                    variant="primary"
+                    class="bg-primary text-white"
                 >
                     {{ $t('COMMENT.AUTHOR') }}
-                </b-badge>
+                </badge>
                 <i>{{ $formatDate(comment.created_at, 'dateTime') }}</i>
                 <template v-if="linkObjects">
                     {{ $t('COMMENT.ABOUT') }}
@@ -89,10 +89,11 @@
 <script>
     import { Request } from 'laravel-request-utils';
     import CommentForm from './CommentForm.vue';
+    import Badge from '../ui/Badge.vue';
 
     export default {
         name: 'Comment',
-        components: { CommentForm },
+        components: { CommentForm, Badge },
         props: {
             comment: {
                 type: Object,
